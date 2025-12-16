@@ -681,11 +681,31 @@ def email_sender_page():
 
 # --- Struktur Aplikasi Utama ---
 def main_app():
+    # CUSTOM CSS untuk membuat tombol menjadi merah
+    st.markdown(
+        """
+        <style>
+        .stButton button {
+            background-color: cobalt;
+            color: white; 
+            border: 1px solid white;
+        }
+        .stButton button:hover {
+            background-color: #FF0000; 
+            border: 1px solid #FF0000;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True
+    )
+    
+    # Sidebar untuk Navigasi
     st.sidebar.title("Navigasi")
     page = st.sidebar.radio("Pilih Halaman", ["Database Utama", "Input Data Baru", "Import Data CSV", "Pencarian & Pengurutan", "Kirim Data via Email"])
     
     st.sidebar.markdown("---")
-    st.sidebar.button("Logout", on_click=lambda: st.session_state.update({'logged_in': False}), type="primary")
+    # Tombol Logout TANPA parameter 'type', karena kita menggunakan CSS kustom
+    st.sidebar.button("Logout", on_click=lambda: st.session_state.update({'logged_in': False}))
 
     if page == "Database Utama":
         show_database_page()
